@@ -25,6 +25,15 @@ export const MusicApp: React.FC = () => {
   const track       = allTracks[trackIndex] ?? TRACKS[0];
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [isDragging, setIsDragging] = React.useState(false);
+  const [localProgress, setLocalProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!isDragging) {
+      setLocalProgress(progress);
+    }
+  }, [progress, isDragging]);
+
   const handleFileUpload = (files: FileList | null) => {
     if (!files) return;
     Array.from(files).forEach(file => {
@@ -63,48 +72,76 @@ export const MusicApp: React.FC = () => {
           <p className="text-white/50 text-sm mt-0.5">{track.artist}</p>
         </div>
 
-        {/* Progress */}
-        <div className="w-full max-w-xs">
-          <input type="range" min={0} max={track.duration || 1} value={progress}
-            onChange={e => seekTo(Number(e.target.value))}
-            className="w-full h-1 appearance-none rounded-full cursor-pointer bg-white/15 accent-indigo-400"
-          />
-          <div className="flex justify-between text-[10px] text-white/30 mt-1">
-            <span>{fmtTime(progress)}</span>
-            <span>{track.duration ? fmtTime(track.duration) : '—'}</span>
+        {/* Visualizer & Controls Row */}
+        <div className="relative flex flex-col items-center gap-6 w-full max-w-xs mt-2 pt-2">
+          
+          {/* Visualizer Background */}
+          <div className="absolute inset-0 flex items-end justify-center gap-1 opacity-20 pointer-events-none z-0">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((i) => {
+              const randomDuration = 0.4 + (Math.random() * 0.5);
+              const randomDelay = Math.random() * 0.5;
+              return (
+                <div
+                  key={i}
+                  className="flex-1 bg-cyan-400 rounded-t-sm origin-bottom transition-all duration-300"
+                  style={{
+                    height: '100%',
+                    transform: playing ? 'scaleY(0.8)' : 'scaleY(0.1)',
+                    animation: playing ? `pulse-bar ${randomDuration}s ease-in-out infinite alternate ${randomDelay}s` : 'none',
+                  }}
+                />
+              );
+            })}
+          </div>
+
+          {/* Main Controls */}
+          <div className="flex items-center gap-4 relative z-10">
+            <button onClick={() => setShuffle(!shuffle)} className={`p-2 rounded-full transition-colors ${shuffle ? 'text-indigo-400' : 'text-white/30 hover:text-white'}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+            </button>
+            <button onClick={prevTrack} className="p-2 text-white/60 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
+            </button>
+            <button onClick={togglePlay}
+              className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all relative overflow-hidden ${playing ? 'bg-gradient-to-br from-cyan-400 to-blue-500 shadow-cyan-500/40' : 'bg-slate-800 shadow-black/40'}`}
+            >
+              {playing && <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" style={{ animationDuration: '2s' }} />}
+              {playing
+                ? <div className="flex gap-1.5 z-10"><div className="w-1.5 h-5 bg-white rounded-full" /><div className="w-1.5 h-5 bg-white rounded-full" /></div>
+                : <svg width="20" height="20" viewBox="0 0 24 24" fill="white" className="z-10 ml-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              }
+            </button>
+            <button onClick={nextTrack} className="p-2 text-white/60 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
+            </button>
+            <button onClick={() => setRepeat(!repeat)} className={`p-2 rounded-full transition-colors ${repeat ? 'text-indigo-400' : 'text-white/30 hover:text-white'}`}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+          </div>
+
+          {/* Progress */}
+          <div className="w-full relative z-10">
+            <input type="range" min={0} max={track.duration || 1} 
+              value={isDragging ? localProgress : progress}
+              onPointerDown={() => setIsDragging(true)}
+              onPointerUp={() => { setIsDragging(false); seekTo(localProgress); }}
+              onChange={e => setLocalProgress(Number(e.target.value))}
+              className="w-full h-1.5 appearance-none rounded-full cursor-pointer bg-white/20 accent-cyan-400 hover:h-2 transition-all"
+            />
+            <div className="flex justify-between text-[10px] font-medium text-white/50 mt-1.5">
+              <span>{fmtTime(isDragging ? localProgress : progress)}</span>
+              <span>{track.duration ? fmtTime(track.duration) : '—'}</span>
+            </div>
           </div>
         </div>
 
-        {/* Controls */}
-        <div className="flex items-center gap-4">
-          <button onClick={() => setShuffle(!shuffle)} className={`p-2 rounded-full transition-colors ${shuffle ? 'text-indigo-400' : 'text-white/30 hover:text-white'}`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
-          </button>
-          <button onClick={prevTrack} className="p-2 text-white/60 hover:text-white transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
-          </button>
-          <button onClick={togglePlay}
-            className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all relative overflow-hidden ${playing ? 'bg-gradient-to-br from-rose-500 to-orange-400 shadow-rose-500/40' : 'bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-indigo-500/40'}`}
-          >
-            {playing && <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" style={{ animationDuration: '2s' }} />}
-            {playing
-              ? <div className="flex gap-1.5 z-10"><div className="w-1.5 h-5 bg-white rounded-full" /><div className="w-1.5 h-5 bg-white rounded-full" /></div>
-              : <svg width="20" height="20" viewBox="0 0 24 24" fill="white" className="z-10 ml-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            }
-          </button>
-          <button onClick={nextTrack} className="p-2 text-white/60 hover:text-white transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
-          </button>
-          <button onClick={() => setRepeat(!repeat)} className={`p-2 rounded-full transition-colors ${repeat ? 'text-indigo-400' : 'text-white/30 hover:text-white'}`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          </button>
-        </div>
+
 
         {/* Volume */}
         <div className="flex items-center gap-3 w-full max-w-xs">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="white" opacity="0.35"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
           <input type="range" min={0} max={100} value={volume} onChange={e => setVolume(Number(e.target.value))}
-            className="flex-1 h-1 appearance-none rounded-full cursor-pointer bg-white/20 accent-indigo-400"
+            className="flex-1 h-1 appearance-none rounded-full cursor-pointer bg-white/20 accent-cyan-400"
           />
           <svg width="15" height="15" viewBox="0 0 24 24" fill="white" opacity="0.6">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>

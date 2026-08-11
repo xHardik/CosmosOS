@@ -3,7 +3,7 @@ import { useWindowStore } from '../stores/windowStore';
 import { useAppStore } from '../stores/appStore';
 import { useSettingsStore, WALLPAPERS } from '../stores/settingsStore';
 import { GlassPanel } from '../components/GlassPanel';
-import { Monitor, Palette, Wifi, Info } from 'lucide-react';
+import { Monitor, Palette, Wifi, Info, User, Settings } from 'lucide-react';
 
 // ── Lazy App imports ──────────────────────────────────────────────────────────
 const FileExplorer = lazy(() => import('../apps/FileExplorer').then(m => ({ default: m.FileExplorer })));
@@ -130,17 +130,25 @@ const AppContent: React.FC<{ appId: string }> = ({ appId }) => {
 
 // ── Settings Panel ─────────────────────────────────────────────────────────────
 const SettingsPanel: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'wallpaper' | 'accent' | 'system' | 'about'>('wallpaper');
+  const [activeTab, setActiveTab] = useState<'account' | 'wallpaper' | 'accent' | 'system' | 'preferences' | 'about'>('account');
   const wallpaper    = useSettingsStore(s => s.wallpaper);
   const setWallpaper = useSettingsStore(s => s.setWallpaper);
   const accentColor    = useSettingsStore(s => s.accentColor);
   const setAccentColor = useSettingsStore(s => s.setAccentColor);
+  const theme = useSettingsStore(s => s.theme);
+  const dockAutohide = useSettingsStore(s => s.dockAutohide);
+  const reducedMotion = useSettingsStore(s => s.reducedMotion);
+  const setTheme = useSettingsStore(s => s.setTheme);
+  const setDockAutohide = useSettingsStore(s => s.setDockAutohide);
+  const setReducedMotion = useSettingsStore(s => s.setReducedMotion);
 
   const sidebarItems = [
-    { id: 'wallpaper' as const, icon: Monitor, label: 'Wallpaper' },
-    { id: 'accent'    as const, icon: Palette, label: 'Accent Color' },
-    { id: 'system'    as const, icon: Wifi,    label: 'System' },
-    { id: 'about'     as const, icon: Info,    label: 'About' },
+    { id: 'account'     as const, icon: User,    label: 'Account' },
+    { id: 'wallpaper'   as const, icon: Monitor, label: 'Wallpaper' },
+    { id: 'accent'      as const, icon: Palette, label: 'Accent Color' },
+    { id: 'system'      as const, icon: Wifi,    label: 'System' },
+    { id: 'preferences' as const, icon: Settings, label: 'Preferences' },
+    { id: 'about'       as const, icon: Info,    label: 'About' },
   ];
 
   const accentColors = [
@@ -157,16 +165,20 @@ const SettingsPanel: React.FC = () => {
     { label: 'Rose',   value: '#f43f5e' },
   ];
 
+  const isLight = theme === 'light';
+
   return (
-    <div className="flex-1 flex bg-slate-950 text-slate-200 overflow-hidden">
-      <div className="w-44 sm:w-52 border-r border-white/10 p-3 flex flex-col gap-1 bg-slate-900 flex-shrink-0">
-        <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold px-3 mb-2">Settings</p>
+    <div className={`flex-1 flex overflow-hidden transition-colors duration-300 ${isLight ? 'bg-slate-50 text-slate-800' : 'bg-slate-950 text-slate-200'}`}>
+      <div className={`w-44 sm:w-52 border-r p-3 flex flex-col gap-1 flex-shrink-0 transition-colors duration-300 ${isLight ? 'bg-slate-100 border-black/10' : 'bg-slate-900 border-white/10'}`}>
+        <p className={`text-[10px] uppercase tracking-widest font-bold px-3 mb-2 ${isLight ? 'text-slate-500' : 'text-slate-500'}`}>Settings</p>
         {sidebarItems.map(({ id, icon: Icon, label }) => (
           <button
             key={id}
             onClick={() => setActiveTab(id)}
             className={`flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer text-sm font-medium transition-colors ${
-              activeTab === id ? 'bg-blue-600 text-white' : 'hover:bg-white/10 text-slate-300'
+              activeTab === id 
+                ? (isLight ? 'bg-blue-500 text-white shadow' : 'bg-blue-600 text-white') 
+                : (isLight ? 'hover:bg-black/5 text-slate-600' : 'hover:bg-white/10 text-slate-300')
             }`}
           >
             <Icon size={15} />{label}
@@ -175,9 +187,22 @@ const SettingsPanel: React.FC = () => {
       </div>
 
       <div className="flex-1 p-4 sm:p-8 overflow-y-auto">
+        {activeTab === 'account' && (
+          <div className="flex flex-col items-center justify-center pt-8">
+            <div className="w-24 h-24 rounded-full bg-blue-500 flex items-center justify-center shadow-lg text-white mb-4">
+              <User size={40} />
+            </div>
+            <h2 className={`text-2xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Guest User</h2>
+            <p className="text-slate-400 text-sm mb-6">Local Account</p>
+            <button className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-md transition-colors text-sm font-medium">
+              Sign In to Cosmos Cloud
+            </button>
+          </div>
+        )}
+
         {activeTab === 'wallpaper' && (
           <div>
-            <h2 className="text-xl font-bold text-white mb-1">Wallpaper</h2>
+            <h2 className={`text-xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Wallpaper</h2>
             <p className="text-slate-400 text-sm mb-4">Choose a wallpaper for your desktop.</p>
             <div className="w-full h-28 sm:h-36 rounded-xl mb-5 bg-cover bg-center border-2 border-white/10 shadow-xl transition-all duration-500" style={{ backgroundImage: `url(${wallpaper})` }} />
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -207,7 +232,7 @@ const SettingsPanel: React.FC = () => {
 
         {activeTab === 'accent' && (
           <div>
-            <h2 className="text-xl font-bold text-white mb-1">Accent Color</h2>
+            <h2 className={`text-xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Accent Color</h2>
             <p className="text-slate-400 text-sm mb-6">Customize the system highlight color.</p>
             <div className="flex flex-wrap gap-5">
               {accentColors.map(c => (
@@ -226,7 +251,7 @@ const SettingsPanel: React.FC = () => {
 
         {activeTab === 'system' && (
           <div>
-            <h2 className="text-xl font-bold text-white mb-1">System</h2>
+            <h2 className={`text-xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>System</h2>
             <p className="text-slate-400 text-sm mb-6">System information and advanced preferences.</p>
             
             <div className="space-y-3 text-sm mb-8">
@@ -237,42 +262,47 @@ const SettingsPanel: React.FC = () => {
                 ['Styling', 'Tailwind CSS v3'],
                 ['Created by', 'QuestIT'],
               ].map(([k, v]) => (
-                <div key={k} className="flex justify-between py-2 border-b border-white/10">
+                <div key={k} className={`flex justify-between py-2 border-b ${isLight ? 'border-black/5' : 'border-white/10'}`}>
                   <span className="text-slate-400">{k}</span>
-                  <span className="text-white font-medium">{v}</span>
+                  <span className={`font-medium ${isLight ? 'text-slate-800' : 'text-white'}`}>{v}</span>
                 </div>
               ))}
             </div>
+          </div>
+        )}
 
-            <h3 className="text-sm font-bold text-white mb-3 uppercase tracking-wider">Preferences</h3>
+        {activeTab === 'preferences' && (
+          <div>
+            <h2 className={`text-xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Preferences</h2>
+            <p className="text-slate-400 text-sm mb-6">Customize OS behavior.</p>
             <div className="space-y-4">
-              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+              <label className={`flex items-center justify-between cursor-pointer p-3 rounded-xl border transition-colors ${isLight ? 'bg-white border-black/10 hover:bg-slate-50 shadow-sm' : 'bg-white/5 border-white/10 hover:bg-white/10'}`} onClick={(e) => { e.preventDefault(); setDockAutohide(!dockAutohide); }}>
                 <div>
-                  <div className="font-medium text-white">Dock Autohide</div>
+                  <div className={`font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>Dock Autohide</div>
                   <div className="text-xs text-slate-400">Automatically hide the dock when not in use.</div>
                 </div>
-                <div className="w-10 h-6 bg-slate-700 rounded-full relative shadow-inner">
-                  <div className="w-4 h-4 bg-white rounded-full absolute left-1 top-1 transition-all" />
+                <div className={`w-10 h-6 rounded-full relative shadow-inner transition-colors ${dockAutohide ? 'bg-blue-500' : (isLight ? 'bg-slate-300' : 'bg-slate-700')}`}>
+                  <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${dockAutohide ? 'left-5' : 'left-1'}`} />
                 </div>
               </label>
 
-              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+              <label className={`flex items-center justify-between cursor-pointer p-3 rounded-xl border transition-colors ${isLight ? 'bg-white border-black/10 hover:bg-slate-50 shadow-sm' : 'bg-white/5 border-white/10 hover:bg-white/10'}`} onClick={(e) => { e.preventDefault(); setReducedMotion(!reducedMotion); }}>
                 <div>
-                  <div className="font-medium text-white">Reduced Motion</div>
+                  <div className={`font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>Reduced Motion</div>
                   <div className="text-xs text-slate-400">Disable system animations for better performance.</div>
                 </div>
-                <div className="w-10 h-6 bg-slate-700 rounded-full relative shadow-inner">
-                  <div className="w-4 h-4 bg-white rounded-full absolute left-1 top-1 transition-all" />
+                <div className={`w-10 h-6 rounded-full relative shadow-inner transition-colors ${reducedMotion ? 'bg-blue-500' : (isLight ? 'bg-slate-300' : 'bg-slate-700')}`}>
+                  <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${reducedMotion ? 'left-5' : 'left-1'}`} />
                 </div>
               </label>
 
-              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+              <label className={`flex items-center justify-between cursor-pointer p-3 rounded-xl border transition-colors ${isLight ? 'bg-white border-black/10 hover:bg-slate-50 shadow-sm' : 'bg-white/5 border-white/10 hover:bg-white/10'}`} onClick={(e) => { e.preventDefault(); setTheme(theme === 'dark' ? 'light' : 'dark'); }}>
                 <div>
-                  <div className="font-medium text-white">Dark Theme</div>
+                  <div className={`font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>Dark Theme</div>
                   <div className="text-xs text-slate-400">Use a dark color scheme across the OS.</div>
                 </div>
-                <div className="w-10 h-6 bg-blue-500 rounded-full relative shadow-inner">
-                  <div className="w-4 h-4 bg-white rounded-full absolute right-1 top-1 transition-all" />
+                <div className={`w-10 h-6 rounded-full relative shadow-inner transition-colors ${theme === 'dark' ? 'bg-blue-500' : (isLight ? 'bg-slate-300' : 'bg-slate-700')}`}>
+                  <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${theme === 'dark' ? 'left-5' : 'left-1'}`} />
                 </div>
               </label>
             </div>
@@ -282,7 +312,7 @@ const SettingsPanel: React.FC = () => {
         {activeTab === 'about' && (
           <div className="flex flex-col items-center text-center pt-8">
             <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl mb-4 shadow-xl shadow-blue-500/30">✦</div>
-            <h2 className="text-2xl font-bold text-white">CosmosOS</h2>
+            <h2 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>CosmosOS</h2>
             <p className="text-slate-400 mt-1">Version 1.0 · Build 2026.08</p>
             <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS by QuestIT.</p>
           </div>

@@ -59,6 +59,9 @@ interface SettingsStore {
   reducedMotion: boolean;
   setWallpaper: (url: string) => void;
   setAccentColor: (color: string) => void;
+  setDockAutohide: (v: boolean) => void;
+  setTheme: (v: 'dark' | 'light') => void;
+  setReducedMotion: (v: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsStore>((set) => ({
@@ -70,4 +73,7 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
   reducedMotion: false,
   setWallpaper: (url) => set({ wallpaper: url }),
   setAccentColor: (color) => set({ accentColor: color }),
+  setDockAutohide: (v) => set({ dockAutohide: v }),
+  setTheme: (v) => set({ theme: v }),
+  setReducedMotion: (v) => set({ reducedMotion: v }),
 }));
