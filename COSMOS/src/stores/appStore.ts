@@ -13,6 +13,7 @@ interface AppStore {
 
 export const useAppStore = create<AppStore>(() => ({
   installedApps: [
+    { id: 'chat',       name: 'Cosmos AI',  icon: 'bot',      color: 'bg-indigo-600' },
     { id: 'files',      name: 'Files',      icon: 'folder',   color: 'bg-yellow-500' },
     { id: 'web',        name: 'Browser',    icon: 'globe',    color: 'bg-blue-500' },
     { id: 'text',       name: 'Notes',      icon: 'file-text',color: 'bg-orange-400' },

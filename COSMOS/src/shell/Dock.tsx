@@ -2,7 +2,7 @@ import React from 'react';
 import { useAppStore } from '../stores/appStore';
 import { useWindowStore } from '../stores/windowStore';
 import { GlassPanel } from '../components/GlassPanel';
-import { Folder, Globe, FileText, Music, Image as ImageIcon, Settings, Terminal, LayoutGrid, Calculator } from 'lucide-react';
+import { Folder, Globe, FileText, Music, Image as ImageIcon, Settings, Terminal, LayoutGrid, Calculator, Bot } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const Dock: React.FC = () => {
@@ -13,6 +13,7 @@ export const Dock: React.FC = () => {
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
+      case 'bot':        return <Bot size={24} className="text-white" />;
       case 'folder':     return <Folder size={24} className="text-white" />;
       case 'globe':      return <Globe size={24} className="text-white" />;
       case 'file-text':  return <FileText size={24} className="text-white" />;

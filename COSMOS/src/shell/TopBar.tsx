@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Battery, Wifi, Search } from 'lucide-react';
+import { Battery, Wifi, Search, HelpCircle, Bell } from 'lucide-react';
+import { useShellStore } from '../stores/shellStore';
+import { useNotificationStore } from '../stores/notificationStore';
 
 export const TopBar: React.FC = () => {
   const [time, setTime] = useState(new Date());
+  const toggleHelp = useShellStore(state => state.toggleHelp);
+  const toggleNotif = useShellStore(state => state.toggleNotif);
+  const unreadCount = useNotificationStore(state => state.notifications.length);
 
   useEffect(() => {
     const t = setInterval(() => setTime(new Date()), 1000);
@@ -47,6 +52,25 @@ export const TopBar: React.FC = () => {
 
       {/* ── RIGHT: System Tray ── */}
       <div className="flex items-center gap-0.5 h-full pr-3">
+        <button
+          onClick={toggleHelp}
+          title="Help & Shortcuts"
+          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs"
+        >
+          <HelpCircle size={14} />
+        </button>
+
+        <button
+          onClick={toggleNotif}
+          title="Notifications"
+          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs relative"
+        >
+          <Bell size={14} />
+          {unreadCount > 0 && (
+            <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+          )}
+        </button>
+
         <button
           onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
           title="Global Search (Ctrl+K)"

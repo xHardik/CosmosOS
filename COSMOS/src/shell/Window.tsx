@@ -13,6 +13,7 @@ const Browser      = lazy(() => import('../apps/Browser').then(m => ({ default: 
 const Terminal     = lazy(() => import('../apps/Terminal').then(m => ({ default: m.Terminal })));
 const MusicApp     = lazy(() => import('../apps/MusicApp').then(m => ({ default: m.MusicApp })));
 const Gallery      = lazy(() => import('../apps/Gallery').then(m => ({ default: m.Gallery })));
+const AIChat       = lazy(() => import('../apps/AIChat').then(m => ({ default: m.AIChat })));
 
 // ── Window Shell ───────────────────────────────────────────────────────────────
 interface WindowProps { id: string; }
@@ -114,6 +115,7 @@ const AppContent: React.FC<{ appId: string }> = ({ appId }) => {
     case 'text':       return <Notes />;
     case 'calculator': return <Calculator />;
     case 'web':        return <Browser />;
+    case 'chat':       return <AIChat />;
     case 'terminal':   return <Terminal />;
     case 'music':      return <MusicApp />;
     case 'images':     return <Gallery />;
