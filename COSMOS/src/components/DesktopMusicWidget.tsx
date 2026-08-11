@@ -124,8 +124,8 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
       </div>
 
       {/* Track list */}
-      <div className="w-full border-t border-white/10 flex flex-col">
-        {TRACKS.slice(0, 3).map((t, i) => (
+      <div className="w-full border-t border-white/10 flex flex-col max-h-36 overflow-y-auto">
+        {TRACKS.map((t, i) => (
           <button
             key={i}
             onClick={() => useMusicStore.getState().goToTrack(i)}
@@ -141,11 +141,6 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
             <span className="text-xs truncate">{t.title}</span>
           </button>
         ))}
-        {TRACKS.length > 3 && (
-          <div className="text-[9px] text-center text-white/30 py-1.5 bg-white/5 border-t border-white/5">
-            + {TRACKS.length - 3} more tracks
-          </div>
-        )}
       </div>
     </motion.div>
   );
