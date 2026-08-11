@@ -35,7 +35,7 @@ export const TopBar: React.FC = () => {
         {/* Name */}
         <div className="flex flex-col leading-none">
           <span className="text-white font-bold tracking-widest text-sm">COSMOS</span>
-          <span className="text-cyan-400 text-[9px] font-semibold tracking-[0.2em] uppercase">Operating System</span>
+          <span className="text-cyan-400 text-[9px] font-semibold tracking-[0.2em] uppercase hidden sm:inline-block">Operating System</span>
         </div>
 
         {/* Divider */}

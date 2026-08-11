@@ -1,4 +1,4 @@
-import { useState, Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { useWindowStore } from '../stores/windowStore';
 import { useAppStore } from '../stores/appStore';
 import { useSettingsStore, WALLPAPERS } from '../stores/settingsStore';
@@ -22,11 +22,20 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
   const { bringToFront, closeWindow, minimizeWindow, maximizeWindow, updatePosition } = useWindowStore();
   const apps = useAppStore(state => state.installedApps);
 
+  const [isMobile, setIsMobile] = useState(false);
+  
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   if (!windowState) return null;
   if (windowState.state === 'minimized') return null;
 
   const app = apps.find(a => a.id === windowState.app);
-  const isMaximized = windowState.state === 'maximized';
+  const isMaximized = windowState.state === 'maximized' || isMobile;
 
   return (
     <GlassPanel
@@ -46,9 +55,9 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
         opacity: 1,
         scale: 1,
         x: isMaximized ? 0 : windowState.position.x,
-        y: isMaximized ? 0 : windowState.position.y,
+        y: isMaximized ? 44 : windowState.position.y,
         width:  isMaximized ? '100vw' : windowState.size.width,
-        height: isMaximized ? '100vh' : windowState.size.height,
+        height: isMaximized ? 'calc(100vh - 44px)' : windowState.size.height,
       }}
       transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
       onMouseDown={(e: React.MouseEvent) => { e.stopPropagation(); bringToFront(id); }}

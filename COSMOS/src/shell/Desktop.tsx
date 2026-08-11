@@ -41,13 +41,13 @@ export const Desktop: React.FC = () => {
       <div className="absolute inset-0 z-[10] pointer-events-none">
         
         {/* LEFT COLUMN */}
-        <div className="absolute left-4 top-14 pointer-events-auto flex flex-col gap-4">
+        <div className="absolute left-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4">
           <ClockWidget dragConstraints={desktopRef} />
           <DesktopMusicWidget dragConstraints={desktopRef} />
         </div>
 
         {/* RIGHT COLUMN */}
-        <div className="absolute right-4 top-14 pointer-events-auto flex flex-col gap-4 items-end">
+        <div className="absolute right-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4 items-end">
           <CalendarWidget dragConstraints={desktopRef} />
           <WeatherWidget dragConstraints={desktopRef} />
           <NotesWidget dragConstraints={desktopRef} />
