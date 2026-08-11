@@ -19,6 +19,8 @@ export const Desktop: React.FC = () => {
   const openMenu = useContextMenuStore(state => state.openMenu);
   const openApp = useWindowStore(state => state.openApp);
   const playing = useMusicStore(state => state.playing);
+  const showWidgets = useSettingsStore(state => state.showWidgets);
+  const reducedMotion = useSettingsStore(state => state.reducedMotion);
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -40,7 +42,7 @@ export const Desktop: React.FC = () => {
     >
       {/* Dynamic Music Visualizer Background */}
       <div 
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 mix-blend-color-dodge ${playing ? 'opacity-40 animate-pulse' : 'opacity-0'}`}
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 mix-blend-color-dodge ${playing ? `opacity-40 ${reducedMotion ? '' : 'animate-pulse'}` : 'opacity-0'}`}
         style={{
           background: `radial-gradient(circle at 30% 50%, ${accentColor} 0%, transparent 60%)`,
         }}
@@ -49,31 +51,32 @@ export const Desktop: React.FC = () => {
       <TopBar />
 
       {/* Widget Layer */}
-      <div className="absolute inset-0 z-[10] pointer-events-none">
-        
-        {/* MOBILE WIDGETS (All 5 on Right) */}
-        <div className="absolute right-2 top-10 bottom-12 pointer-events-auto flex md:hidden flex-col gap-2 items-end overflow-y-auto overflow-x-hidden w-[360px] scale-[0.55] origin-top-right custom-scrollbar z-[5]">
-          <DesktopMusicWidget dragConstraints={desktopRef} />
-          <ClockWidget dragConstraints={desktopRef} />
-          <CalendarWidget dragConstraints={desktopRef} />
-          <WeatherWidget dragConstraints={desktopRef} />
-          <NotesWidget dragConstraints={desktopRef} />
-        </div>
+      {showWidgets && (
+        <div className="absolute inset-0 z-[10] pointer-events-none">
+          
+          {/* MOBILE WIDGETS (All 5 on Right) */}
+          <div className="absolute right-4 top-10 bottom-12 pointer-events-none flex md:hidden flex-col gap-4 items-end w-[300px] scale-[0.6] origin-top-right z-[5]">
+            <div className="pointer-events-auto"><DesktopMusicWidget dragConstraints={desktopRef} /></div>
+            <div className="pointer-events-auto"><ClockWidget dragConstraints={desktopRef} /></div>
+            <div className="pointer-events-auto"><CalendarWidget dragConstraints={desktopRef} /></div>
+            <div className="pointer-events-auto"><WeatherWidget dragConstraints={desktopRef} /></div>
+            <div className="pointer-events-auto"><NotesWidget dragConstraints={desktopRef} /></div>
+          </div>
 
-        {/* DESKTOP LEFT WIDGETS */}
-        <div className="absolute left-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4 z-[5]">
-          <DesktopMusicWidget dragConstraints={desktopRef} />
-          <ClockWidget dragConstraints={desktopRef} />
-        </div>
+          {/* DESKTOP LEFT WIDGETS */}
+          <div className="absolute left-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4 z-[5]">
+            <DesktopMusicWidget dragConstraints={desktopRef} />
+            <ClockWidget dragConstraints={desktopRef} />
+          </div>
 
-        {/* DESKTOP RIGHT WIDGETS */}
-        <div className="absolute right-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4 items-end z-[5]">
-          <CalendarWidget dragConstraints={desktopRef} />
-          <WeatherWidget dragConstraints={desktopRef} />
-          <NotesWidget dragConstraints={desktopRef} />
+          {/* DESKTOP RIGHT WIDGETS */}
+          <div className="absolute right-4 top-14 pointer-events-auto hidden md:flex flex-col gap-4 items-end z-[5]">
+            <CalendarWidget dragConstraints={desktopRef} />
+            <WeatherWidget dragConstraints={desktopRef} />
+            <NotesWidget dragConstraints={desktopRef} />
+          </div>
         </div>
-
-      </div>
+      )}
 
       {/* Window Manager & Dock */}
       <WindowManager />

@@ -22,6 +22,7 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
   const windowState = useWindowStore(state => state.windows.find(w => w.id === id));
   const { bringToFront, closeWindow, minimizeWindow, maximizeWindow, updatePosition } = useWindowStore();
   const apps = useAppStore(state => state.installedApps);
+  const reducedMotion = useSettingsStore(state => state.reducedMotion);
 
   const [isMobile, setIsMobile] = useState(false);
   
@@ -39,8 +40,8 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
   const isMaximized = windowState.state === 'maximized';
 
   // On mobile, keep it floating but constrain size to screen bounds
-  const actualWidth = isMaximized ? '100%' : (isMobile ? Math.min(windowState.size.width, window.innerWidth - 70) : windowState.size.width);
-  const actualHeight = isMaximized ? 'calc(100dvh - 44px)' : (isMobile ? Math.min(windowState.size.height, window.innerHeight - 100) : windowState.size.height);
+  const actualWidth = isMaximized ? '100%' : (isMobile ? Math.min(windowState.size.width, window.innerWidth * 0.85) : windowState.size.width);
+  const actualHeight = isMaximized ? 'calc(100dvh - 44px)' : (isMobile ? Math.min(windowState.size.height, window.innerHeight * 0.65) : windowState.size.height);
 
   return (
     <GlassPanel
@@ -64,7 +65,7 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
         width: actualWidth,
         height: actualHeight,
       }}
-      transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+      transition={{ type: 'spring', bounce: 0, duration: reducedMotion ? 0.01 : 0.28 }}
       onMouseDown={(e: React.MouseEvent) => { e.stopPropagation(); bringToFront(id); }}
       style={{ zIndex: windowState.zIndex }}
       className={`absolute overflow-hidden flex flex-col shadow-2xl bg-black/60 border-white/20 ${
@@ -138,9 +139,14 @@ const SettingsPanel: React.FC = () => {
   const theme = useSettingsStore(s => s.theme);
   const dockAutohide = useSettingsStore(s => s.dockAutohide);
   const reducedMotion = useSettingsStore(s => s.reducedMotion);
+  const showWidgets = useSettingsStore(s => s.showWidgets);
+  const userProfile = useSettingsStore(s => s.userProfile);
+  const login = useSettingsStore(s => s.login);
+  const logout = useSettingsStore(s => s.logout);
   const setTheme = useSettingsStore(s => s.setTheme);
   const setDockAutohide = useSettingsStore(s => s.setDockAutohide);
   const setReducedMotion = useSettingsStore(s => s.setReducedMotion);
+  const setShowWidgets = useSettingsStore(s => s.setShowWidgets);
 
   const sidebarItems = [
     { id: 'account'     as const, icon: User,    label: 'Account' },
@@ -189,14 +195,23 @@ const SettingsPanel: React.FC = () => {
       <div className="flex-1 p-4 sm:p-8 overflow-y-auto">
         {activeTab === 'account' && (
           <div className="flex flex-col items-center justify-center pt-8">
-            <div className="w-24 h-24 rounded-full bg-blue-500 flex items-center justify-center shadow-lg text-white mb-4">
+            <div className={`w-24 h-24 rounded-full flex items-center justify-center shadow-lg text-white mb-4 ${userProfile.isLoggedIn ? 'bg-gradient-to-br from-indigo-500 to-purple-600' : 'bg-blue-500'}`}>
               <User size={40} />
             </div>
-            <h2 className={`text-2xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Guest User</h2>
-            <p className="text-slate-400 text-sm mb-6">Local Account</p>
-            <button className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-md transition-colors text-sm font-medium">
-              Sign In to Cosmos Cloud
-            </button>
+            <h2 className={`text-2xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>{userProfile.name}</h2>
+            <p className="text-slate-400 text-sm mb-6">{userProfile.isLoggedIn ? 'Cosmos Cloud Account' : 'Local Account'}</p>
+            {userProfile.isLoggedIn ? (
+              <button onClick={logout} className="px-6 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 rounded-lg shadow-sm transition-colors text-sm font-medium">
+                Sign Out
+              </button>
+            ) : (
+              <button onClick={() => {
+                const name = window.prompt("Enter your name to sign in:", "Cosmonaut");
+                if (name) login(name);
+              }} className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-md transition-colors text-sm font-medium">
+                Sign In to Cosmos Cloud
+              </button>
+            )}
           </div>
         )}
 
@@ -260,7 +275,7 @@ const SettingsPanel: React.FC = () => {
                 ['Build', '2026.08'],
                 ['Engine', 'React 18 + Vite 5'],
                 ['Styling', 'Tailwind CSS v3'],
-                ['Created by', 'QuestIT'],
+                ['Created by', 'Hardik'],
               ].map(([k, v]) => (
                 <div key={k} className={`flex justify-between py-2 border-b ${isLight ? 'border-black/5' : 'border-white/10'}`}>
                   <span className="text-slate-400">{k}</span>
@@ -276,6 +291,16 @@ const SettingsPanel: React.FC = () => {
             <h2 className={`text-xl font-bold mb-1 ${isLight ? 'text-slate-900' : 'text-white'}`}>Preferences</h2>
             <p className="text-slate-400 text-sm mb-6">Customize OS behavior.</p>
             <div className="space-y-4">
+              <label className={`flex items-center justify-between cursor-pointer p-3 rounded-xl border transition-colors ${isLight ? 'bg-white border-black/10 hover:bg-slate-50 shadow-sm' : 'bg-white/5 border-white/10 hover:bg-white/10'}`} onClick={(e) => { e.preventDefault(); setShowWidgets(!showWidgets); }}>
+                <div>
+                  <div className={`font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>Desktop Widgets</div>
+                  <div className="text-xs text-slate-400">Show widgets like Clock, Weather, and Music on the desktop.</div>
+                </div>
+                <div className={`w-10 h-6 rounded-full relative shadow-inner transition-colors ${showWidgets ? 'bg-blue-500' : (isLight ? 'bg-slate-300' : 'bg-slate-700')}`}>
+                  <div className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${showWidgets ? 'left-5' : 'left-1'}`} />
+                </div>
+              </label>
+
               <label className={`flex items-center justify-between cursor-pointer p-3 rounded-xl border transition-colors ${isLight ? 'bg-white border-black/10 hover:bg-slate-50 shadow-sm' : 'bg-white/5 border-white/10 hover:bg-white/10'}`} onClick={(e) => { e.preventDefault(); setDockAutohide(!dockAutohide); }}>
                 <div>
                   <div className={`font-medium ${isLight ? 'text-slate-900' : 'text-white'}`}>Dock Autohide</div>
@@ -314,7 +339,7 @@ const SettingsPanel: React.FC = () => {
             <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl mb-4 shadow-xl shadow-blue-500/30">✦</div>
             <h2 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>CosmosOS</h2>
             <p className="text-slate-400 mt-1">Version 1.0 · Build 2026.08</p>
-            <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS by QuestIT.</p>
+            <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS by Hardik.</p>
           </div>
         )}
       </div>

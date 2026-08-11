@@ -57,11 +57,16 @@ interface SettingsStore {
   dockAutohide: boolean;
   theme: 'dark' | 'light';
   reducedMotion: boolean;
+  showWidgets: boolean;
+  userProfile: { name: string, avatar: string | null, isLoggedIn: boolean };
   setWallpaper: (url: string) => void;
   setAccentColor: (color: string) => void;
   setDockAutohide: (v: boolean) => void;
   setTheme: (v: 'dark' | 'light') => void;
   setReducedMotion: (v: boolean) => void;
+  setShowWidgets: (v: boolean) => void;
+  login: (name: string) => void;
+  logout: () => void;
 }
 
 export const useSettingsStore = create<SettingsStore>((set) => ({
@@ -71,9 +76,14 @@ export const useSettingsStore = create<SettingsStore>((set) => ({
   dockAutohide: false,
   theme: 'dark',
   reducedMotion: false,
+  showWidgets: true,
+  userProfile: { name: 'Guest User', avatar: null, isLoggedIn: false },
   setWallpaper: (url) => set({ wallpaper: url }),
   setAccentColor: (color) => set({ accentColor: color }),
   setDockAutohide: (v) => set({ dockAutohide: v }),
   setTheme: (v) => set({ theme: v }),
   setReducedMotion: (v) => set({ reducedMotion: v }),
+  setShowWidgets: (v) => set({ showWidgets: v }),
+  login: (name) => set({ userProfile: { name, avatar: null, isLoggedIn: true } }),
+  logout: () => set({ userProfile: { name: 'Guest User', avatar: null, isLoggedIn: false } }),
 }));

@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Upload, Music, Trash2 } from 'lucide-react';
 import { useMusicStore, TRACKS, fmtTime } from '../stores/musicStore';
+import { useSettingsStore } from '../stores/settingsStore';
 
 export const MusicApp: React.FC = () => {
   const trackIndex  = useMusicStore(s => s.trackIndex);
@@ -20,6 +21,7 @@ export const MusicApp: React.FC = () => {
   const goToTrack   = useMusicStore(s => s.goToTrack);
   const addUserTrack = useMusicStore(s => s.addUserTrack);
   const removeUserTrack = useMusicStore(s => s.removeUserTrack);
+  const reducedMotion = useSettingsStore(s => s.reducedMotion);
 
   const allTracks   = [...TRACKS, ...userTracks];
   const track       = allTracks[trackIndex] ?? TRACKS[0];
@@ -55,7 +57,7 @@ export const MusicApp: React.FC = () => {
       <div className="flex-1 flex flex-col items-center justify-start pt-8 px-6 gap-5 overflow-y-auto">
         {/* Vinyl */}
         <div
-          className={`w-36 h-36 rounded-full flex-shrink-0 relative flex items-center justify-center shadow-2xl ${playing ? 'animate-spin' : ''}`}
+          className={`w-36 h-36 rounded-full flex-shrink-0 relative flex items-center justify-center shadow-2xl ${(playing && !reducedMotion) ? 'animate-spin' : ''}`}
           style={{ animationDuration: '5s', background: 'conic-gradient(from 0deg, #0f0c29 0%, #302b63 20%, #6366f1 40%, #302b63 60%, #24243e 80%, #0f0c29 100%)' }}
         >
           <div className="absolute inset-4 rounded-full border border-white/5" />
@@ -87,7 +89,7 @@ export const MusicApp: React.FC = () => {
                   style={{
                     height: '100%',
                     transform: playing ? 'scaleY(0.8)' : 'scaleY(0.1)',
-                    animation: playing ? `pulse-bar ${randomDuration}s ease-in-out infinite alternate ${randomDelay}s` : 'none',
+                    animation: (playing && !reducedMotion) ? `pulse-bar ${randomDuration}s ease-in-out infinite alternate ${randomDelay}s` : 'none',
                   }}
                 />
               );
@@ -105,7 +107,7 @@ export const MusicApp: React.FC = () => {
             <button onClick={togglePlay}
               className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all relative overflow-hidden ${playing ? 'bg-gradient-to-br from-cyan-400 to-blue-500 shadow-cyan-500/40' : 'bg-slate-800 shadow-black/40'}`}
             >
-              {playing && <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" style={{ animationDuration: '2s' }} />}
+              {(playing && !reducedMotion) && <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" style={{ animationDuration: '2s' }} />}
               {playing
                 ? <div className="flex gap-1.5 z-10"><div className="w-1.5 h-5 bg-white rounded-full" /><div className="w-1.5 h-5 bg-white rounded-full" /></div>
                 : <svg width="20" height="20" viewBox="0 0 24 24" fill="white" className="z-10 ml-1"><polygon points="5 3 19 12 5 21 5 3"/></svg>
