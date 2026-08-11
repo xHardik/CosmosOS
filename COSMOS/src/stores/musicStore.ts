@@ -1,0 +1,96 @@
+import { create } from 'zustand';
+
+export interface Track {
+  title: string;
+  artist: string;
+  duration: number;
+  url: string;
+  isUser?: boolean;
+}
+
+// Free royalty-free audio from SoundHelix (no CORS issues)
+export const TRACKS: Track[] = [
+  {
+    title: 'Lofi Beats to Relax To',
+    artist: 'Cosmos Radio',
+    duration: 372,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+  },
+  {
+    title: 'Midnight Jazz',
+    artist: 'Chill Vibes',
+    duration: 290,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+  },
+  {
+    title: 'Synthwave Dreams',
+    artist: 'Neon Nights',
+    duration: 384,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+  },
+];
+
+export const fmtTime = (s: number) =>
+  `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+interface MusicStore {
+  trackIndex: number;
+  playing: boolean;
+  progress: number;
+  volume: number;
+  shuffle: boolean;
+  repeat: boolean;
+  userTracks: Track[];
+  seekSignal: number;
+  seekTarget: number;
+  setPlaying: (v: boolean) => void;
+  togglePlay: () => void;
+  setProgress: (v: number) => void;
+  setVolume: (v: number) => void;
+  setShuffle: (v: boolean) => void;
+  setRepeat: (v: boolean) => void;
+  nextTrack: () => void;
+  prevTrack: () => void;
+  goToTrack: (i: number) => void;
+  seekTo: (time: number) => void;
+  addUserTrack: (track: Track) => void;
+  removeUserTrack: (i: number) => void;
+}
+
+export const useMusicStore = create<MusicStore>((set) => ({
+  trackIndex: 0,
+  playing: false,
+  progress: 0,
+  volume: 70,
+  shuffle: false,
+  repeat: false,
+  userTracks: [],
+  seekSignal: 0,
+  seekTarget: 0,
+
+  setPlaying: (v) => set({ playing: v }),
+  togglePlay: () => set(s => ({ playing: !s.playing })),
+  setProgress: (v) => set({ progress: v }),
+  setVolume:   (v) => set({ volume: v }),
+  setShuffle:  (v) => set({ shuffle: v }),
+  setRepeat:   (v) => set({ repeat: v }),
+
+  addUserTrack: (track) => set(s => ({ userTracks: [...s.userTracks, track] })),
+  removeUserTrack: (i) => set(s => ({ userTracks: s.userTracks.filter((_, idx) => idx !== i) })),
+
+  nextTrack: () => set(s => {
+    const next = s.shuffle
+      ? Math.floor(Math.random() * TRACKS.length)
+      : (s.trackIndex + 1) % TRACKS.length;
+    return { trackIndex: next, progress: 0 };
+  }),
+
+  prevTrack: () => set(s => ({
+    trackIndex: (s.trackIndex - 1 + TRACKS.length) % TRACKS.length,
+    progress: 0,
+  })),
+
+  goToTrack: (i) => set({ trackIndex: i, progress: 0, playing: true }),
+
+  seekTo: (time) => set(s => ({ progress: time, seekTarget: time, seekSignal: s.seekSignal + 1 })),
+}));

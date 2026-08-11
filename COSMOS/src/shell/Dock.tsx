@@ -1,0 +1,70 @@
+import React from 'react';
+import { useAppStore } from '../stores/appStore';
+import { useWindowStore } from '../stores/windowStore';
+import { GlassPanel } from '../components/GlassPanel';
+import { Folder, Globe, FileText, Music, Image as ImageIcon, Settings, Terminal, LayoutGrid, Calculator } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+export const Dock: React.FC = () => {
+  const apps = useAppStore(state => state.installedApps);
+  const windows = useWindowStore(state => state.windows);
+  const openApp = useWindowStore(state => state.openApp);
+  const bringToFront = useWindowStore(state => state.bringToFront);
+
+  const getIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'folder':     return <Folder size={24} className="text-white" />;
+      case 'globe':      return <Globe size={24} className="text-white" />;
+      case 'file-text':  return <FileText size={24} className="text-white" />;
+      case 'calculator': return <Calculator size={24} className="text-white" />;
+      case 'music':      return <Music size={24} className="text-white" />;
+      case 'image':      return <ImageIcon size={24} className="text-white" />;
+      case 'settings':   return <Settings size={24} className="text-white" />;
+      case 'terminal':   return <Terminal size={24} className="text-white" />;
+      default:           return <LayoutGrid size={24} className="text-white" />;
+    }
+  };
+
+  const handleAppClick = (appId: string) => {
+    const existingWindow = windows.find(w => w.app === appId);
+    if (existingWindow) {
+      bringToFront(existingWindow.id);
+    } else {
+      openApp(appId);
+    }
+  };
+
+  return (
+    <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-[5000] w-[95%] max-w-max">
+      <GlassPanel className="h-14 sm:h-16 px-2 sm:px-3 flex items-center justify-center gap-2 sm:gap-3 rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-slate-900/60 overflow-x-auto no-scrollbar">
+        {apps.map(app => {
+          const isOpen = windows.some(w => w.app === app.id);
+          
+          return (
+            <div key={app.id} className="relative group flex flex-col items-center flex-shrink-0">
+              <motion.button
+                whileHover={{ scale: 1.15, y: -5 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => handleAppClick(app.id)}
+                className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl shadow-lg transition-all hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${app.color}`}
+                title={app.name}
+              >
+                {getIcon(app.icon)}
+              </motion.button>
+              
+              {/* Running Indicator */}
+              {isOpen && (
+                <div className="absolute -bottom-2 w-1 h-1 bg-white/70 rounded-full" />
+              )}
+              
+              {/* Tooltip */}
+              <div className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-xs px-2 py-1 rounded border border-white/10 whitespace-nowrap shadow-lg pointer-events-none hidden sm:block">
+                {app.name}
+              </div>
+            </div>
+          );
+        })}
+      </GlassPanel>
+    </div>
+  );
+};

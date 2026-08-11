@@ -1,0 +1,63 @@
+import React, { useRef } from 'react';
+import { useSettingsStore } from '../stores/settingsStore';
+import { useContextMenuStore } from '../stores/contextMenuStore';
+import { useWindowStore } from '../stores/windowStore';
+import { TopBar } from './TopBar';
+import { Dock } from './Dock';
+import { WindowManager } from './WindowManager';
+import { CalendarWidget } from '../components/CalendarWidget';
+import { DesktopMusicWidget } from '../components/DesktopMusicWidget';
+import { WeatherWidget } from '../components/widgets/WeatherWidget';
+import { ClockWidget } from '../components/widgets/ClockWidget';
+import { NotesWidget } from '../components/widgets/NotesWidget';
+
+export const Desktop: React.FC = () => {
+  const wallpaper = useSettingsStore(state => state.wallpaper);
+  const desktopRef = useRef<HTMLDivElement>(null);
+  const openMenu = useContextMenuStore(state => state.openMenu);
+  const openApp = useWindowStore(state => state.openApp);
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    openMenu(e.clientX, e.clientY, [
+      { id: '1', label: 'Change Wallpaper', icon: 'Image', action: () => openApp('settings') },
+      { id: '2', label: 'Terminal', icon: 'Terminal', action: () => openApp('terminal') },
+      { id: '3', label: 'File Explorer', icon: 'Folder', action: () => openApp('files') },
+      { id: 'div1', label: '-', divider: true },
+      { id: '4', label: 'About Cosmos OS', icon: 'Info', action: () => openApp('settings') },
+    ]);
+  };
+
+  return (
+    <div
+      ref={desktopRef}
+      onContextMenu={handleContextMenu}
+      className="relative w-screen h-screen overflow-hidden bg-cover bg-center transition-all duration-700"
+      style={{ backgroundImage: `url(${wallpaper})`, backgroundColor: '#0a0a1a' }}
+    >
+      <TopBar />
+
+      {/* Widget Layer */}
+      <div className="absolute inset-0 z-[10] pointer-events-none">
+        
+        {/* LEFT COLUMN */}
+        <div className="absolute left-4 top-14 pointer-events-auto flex flex-col gap-4">
+          <ClockWidget dragConstraints={desktopRef} />
+          <DesktopMusicWidget dragConstraints={desktopRef} />
+        </div>
+
+        {/* RIGHT COLUMN */}
+        <div className="absolute right-4 top-14 pointer-events-auto flex flex-col gap-4 items-end">
+          <CalendarWidget dragConstraints={desktopRef} />
+          <WeatherWidget dragConstraints={desktopRef} />
+          <NotesWidget dragConstraints={desktopRef} />
+        </div>
+
+      </div>
+
+      {/* Window Manager & Dock */}
+      <WindowManager />
+      <Dock />
+    </div>
+  );
+};

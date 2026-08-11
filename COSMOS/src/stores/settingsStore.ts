@@ -1,0 +1,53 @@
+import { create } from 'zustand';
+
+const WALLPAPERS = [
+  {
+    id: 'galaxy',
+    label: 'Galaxy',
+    url: 'https://images.unsplash.com/photo-1538370965046-79c0d6907d47?q=80&w=2069&auto=format&fit=crop',
+  },
+  {
+    id: 'aurora',
+    label: 'Aurora',
+    url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    id: 'ocean',
+    label: 'Deep Ocean',
+    url: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?q=80&w=2017&auto=format&fit=crop',
+  },
+  {
+    id: 'mountain',
+    label: 'Twilight Peak',
+    url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    id: 'neon',
+    label: 'Neon City',
+    url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2144&auto=format&fit=crop',
+  },
+];
+
+export { WALLPAPERS };
+
+interface SettingsStore {
+  wallpaper: string;
+  accentColor: string;
+  dockSize: number;
+  dockAutohide: boolean;
+  theme: 'dark' | 'light';
+  reducedMotion: boolean;
+  setWallpaper: (url: string) => void;
+  setAccentColor: (color: string) => void;
+}
+
+export const useSettingsStore = create<SettingsStore>((set) => ({
+  wallpaper: WALLPAPERS[0].url,
+  accentColor: '#3b82f6',
+  dockSize: 64,
+  dockAutohide: false,
+  theme: 'dark',
+  reducedMotion: false,
+  setWallpaper: (url) => set({ wallpaper: url }),
+  setAccentColor: (color) => set({ accentColor: color }),
+}));
