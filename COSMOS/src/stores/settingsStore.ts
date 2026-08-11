@@ -39,7 +39,7 @@ const WALLPAPERS = [
   {
     id: 'desert',
     label: 'Dune Shadows',
-    url: 'https://images.unsplash.com/photo-1682687982501-1e58f8147fa5?q=80&w=2070&auto=format&fit=crop',
+    url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=2076&auto=format&fit=crop',
   },
   {
     id: 'space',

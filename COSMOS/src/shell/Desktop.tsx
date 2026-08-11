@@ -10,12 +10,15 @@ import { DesktopMusicWidget } from '../components/DesktopMusicWidget';
 import { WeatherWidget } from '../components/widgets/WeatherWidget';
 import { ClockWidget } from '../components/widgets/ClockWidget';
 import { NotesWidget } from '../components/widgets/NotesWidget';
+import { useMusicStore } from '../stores/musicStore';
 
 export const Desktop: React.FC = () => {
   const wallpaper = useSettingsStore(state => state.wallpaper);
+  const accentColor = useSettingsStore(state => state.accentColor);
   const desktopRef = useRef<HTMLDivElement>(null);
   const openMenu = useContextMenuStore(state => state.openMenu);
   const openApp = useWindowStore(state => state.openApp);
+  const playing = useMusicStore(state => state.playing);
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -35,6 +38,14 @@ export const Desktop: React.FC = () => {
       className="relative w-full h-[100dvh] overflow-hidden bg-cover bg-center transition-all duration-700"
       style={{ backgroundImage: `url(${wallpaper})`, backgroundColor: '#0a0a1a' }}
     >
+      {/* Dynamic Music Visualizer Background */}
+      <div 
+        className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 mix-blend-color-dodge ${playing ? 'opacity-40 animate-pulse' : 'opacity-0'}`}
+        style={{
+          background: `radial-gradient(circle at 30% 50%, ${accentColor} 0%, transparent 60%)`,
+        }}
+      />
+
       <TopBar />
 
       {/* Widget Layer */}

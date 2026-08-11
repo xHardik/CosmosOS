@@ -144,11 +144,17 @@ const SettingsPanel: React.FC = () => {
   ];
 
   const accentColors = [
+    { label: 'Red',    value: '#ef4444' },
+    { label: 'Orange', value: '#f97316' },
+    { label: 'Yellow', value: '#eab308' },
+    { label: 'Green',  value: '#22c55e' },
+    { label: 'Emerald',value: '#10b981' },
+    { label: 'Cyan',   value: '#06b6d4' },
     { label: 'Blue',   value: '#3b82f6' },
+    { label: 'Indigo', value: '#6366f1' },
     { label: 'Purple', value: '#a855f7' },
     { label: 'Pink',   value: '#ec4899' },
-    { label: 'Green',  value: '#22c55e' },
-    { label: 'Orange', value: '#f97316' },
+    { label: 'Rose',   value: '#f43f5e' },
   ];
 
   return (
@@ -221,8 +227,9 @@ const SettingsPanel: React.FC = () => {
         {activeTab === 'system' && (
           <div>
             <h2 className="text-xl font-bold text-white mb-1">System</h2>
-            <p className="text-slate-400 text-sm mb-6">System information.</p>
-            <div className="space-y-3 text-sm">
+            <p className="text-slate-400 text-sm mb-6">System information and advanced preferences.</p>
+            
+            <div className="space-y-3 text-sm mb-8">
               {[
                 ['OS Version', 'CosmosOS v1.0'],
                 ['Build', '2026.08'],
@@ -235,6 +242,39 @@ const SettingsPanel: React.FC = () => {
                   <span className="text-white font-medium">{v}</span>
                 </div>
               ))}
+            </div>
+
+            <h3 className="text-sm font-bold text-white mb-3 uppercase tracking-wider">Preferences</h3>
+            <div className="space-y-4">
+              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                <div>
+                  <div className="font-medium text-white">Dock Autohide</div>
+                  <div className="text-xs text-slate-400">Automatically hide the dock when not in use.</div>
+                </div>
+                <div className="w-10 h-6 bg-slate-700 rounded-full relative shadow-inner">
+                  <div className="w-4 h-4 bg-white rounded-full absolute left-1 top-1 transition-all" />
+                </div>
+              </label>
+
+              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                <div>
+                  <div className="font-medium text-white">Reduced Motion</div>
+                  <div className="text-xs text-slate-400">Disable system animations for better performance.</div>
+                </div>
+                <div className="w-10 h-6 bg-slate-700 rounded-full relative shadow-inner">
+                  <div className="w-4 h-4 bg-white rounded-full absolute left-1 top-1 transition-all" />
+                </div>
+              </label>
+
+              <label className="flex items-center justify-between cursor-pointer p-3 bg-white/5 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                <div>
+                  <div className="font-medium text-white">Dark Theme</div>
+                  <div className="text-xs text-slate-400">Use a dark color scheme across the OS.</div>
+                </div>
+                <div className="w-10 h-6 bg-blue-500 rounded-full relative shadow-inner">
+                  <div className="w-4 h-4 bg-white rounded-full absolute right-1 top-1 transition-all" />
+                </div>
+              </label>
             </div>
           </div>
         )}

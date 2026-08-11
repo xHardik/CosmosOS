@@ -37,7 +37,7 @@ export const Dock: React.FC = () => {
 
   return (
     <div className="absolute z-[5000] bottom-2 left-1/2 -translate-x-1/2 md:bottom-4 md:left-1/2 md:-translate-x-1/2 flex md:flex-row max-md:left-2 max-md:top-1/2 max-md:-translate-y-1/2 max-md:-translate-x-0 max-md:bottom-auto w-max">
-      <GlassPanel className="md:h-16 md:px-3 md:py-0 h-auto py-3 px-2 flex md:flex-row flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-slate-900/60 overflow-y-auto no-scrollbar max-h-[80vh]">
+      <GlassPanel className="md:h-16 md:px-3 md:py-0 h-auto py-3 px-2 flex md:flex-row flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-slate-900/60 max-h-[80vh]">
         {apps.map(app => {
           const isOpen = windows.some(w => w.app === app.id);
           
@@ -48,7 +48,6 @@ export const Dock: React.FC = () => {
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleAppClick(app.id)}
                 className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-xl shadow-lg transition-all hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 ${app.color}`}
-                title={app.name}
               >
                 {getIcon(app.icon)}
               </motion.button>
@@ -59,7 +58,7 @@ export const Dock: React.FC = () => {
               )}
               
               {/* Tooltip */}
-              <div className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800 text-white text-xs px-2 py-1 rounded border border-white/10 whitespace-nowrap shadow-lg pointer-events-none hidden sm:block">
+              <div className="absolute max-md:left-[3.25rem] max-md:top-1/2 max-md:-translate-y-1/2 md:-top-10 md:left-1/2 md:-translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-800/90 backdrop-blur-md text-white text-xs px-2 py-1 rounded-md border border-white/10 whitespace-nowrap shadow-xl pointer-events-none z-50">
                 {app.name}
               </div>
             </div>
