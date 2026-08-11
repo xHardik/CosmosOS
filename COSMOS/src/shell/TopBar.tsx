@@ -55,34 +55,34 @@ export const TopBar: React.FC = () => {
         <button
           onClick={toggleHelp}
           title="Help & Shortcuts"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+          className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
         >
-          <HelpCircle size={14} />
+          <HelpCircle size={13} />
         </button>
 
         <button
           onClick={toggleNotif}
           title="Notifications"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors relative mr-1"
+          className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors relative mr-0.5"
         >
-          <Bell size={14} />
+          <Bell size={13} />
           {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_4px_rgba(239,68,68,0.8)]" />
+            <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_4px_rgba(239,68,68,0.8)]" />
           )}
         </button>
 
         <button
           onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
           title="Global Search (Ctrl+K)"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+          className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
         >
-          <Search size={14} />
+          <Search size={13} />
         </button>
 
         <button
           onClick={handleFullscreen}
           title="Toggle Fullscreen"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors text-xs"
+          className="flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors text-xs"
         >
           ⛶
         </button>
