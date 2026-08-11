@@ -26,6 +26,26 @@ const WALLPAPERS = [
     label: 'Neon City',
     url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2144&auto=format&fit=crop',
   },
+  {
+    id: 'abstract',
+    label: 'Abstract Flow',
+    url: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    id: 'forest',
+    label: 'Misty Forest',
+    url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    id: 'desert',
+    label: 'Dune Shadows',
+    url: 'https://images.unsplash.com/photo-1682687982501-1e58f8147fa5?q=80&w=2070&auto=format&fit=crop',
+  },
+  {
+    id: 'space',
+    label: 'Deep Space',
+    url: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=2022&auto=format&fit=crop',
+  },
 ];
 
 export { WALLPAPERS };

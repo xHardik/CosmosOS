@@ -28,6 +28,42 @@ export const TRACKS: Track[] = [
     duration: 384,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
   },
+  {
+    title: 'Cyberpunk Drive',
+    artist: 'Future Core',
+    duration: 302,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+  },
+  {
+    title: 'Deep House Flow',
+    artist: 'DJ Cosmos',
+    duration: 353,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+  },
+  {
+    title: 'Acoustic Sunrise',
+    artist: 'Morning Calm',
+    duration: 279,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+  },
+  {
+    title: 'Electric Groove',
+    artist: 'Vibe Synth',
+    duration: 412,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+  },
+  {
+    title: 'Ambient Space',
+    artist: 'Void Walker',
+    duration: 341,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+  },
+  {
+    title: 'Rock Anthem',
+    artist: 'The Developers',
+    duration: 312,
+    url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+  }
 ];
 
 export const fmtTime = (s: number) =>

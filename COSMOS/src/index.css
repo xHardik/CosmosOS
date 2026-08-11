@@ -8,6 +8,11 @@
   --glass-border: rgba(255, 255, 255, 0.1);
 }
 
+html, body, #root {
+  width: 100%;
+  height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;

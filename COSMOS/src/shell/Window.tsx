@@ -57,8 +57,8 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
         scale: 1,
         x: isMaximized ? 0 : windowState.position.x,
         y: isMaximized ? 44 : windowState.position.y,
-        width:  isMaximized ? '100vw' : windowState.size.width,
-        height: isMaximized ? 'calc(100vh - 44px)' : windowState.size.height,
+        width:  isMaximized ? '100dvw' : windowState.size.width,
+        height: isMaximized ? 'calc(100dvh - 44px)' : windowState.size.height,
       }}
       transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
       onMouseDown={(e: React.MouseEvent) => { e.stopPropagation(); bringToFront(id); }}

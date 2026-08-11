@@ -29,33 +29,33 @@ export const TopBar: React.FC = () => {
   };
 
   return (
-    <div className="absolute top-0 left-0 w-full h-11 bg-slate-950/95 backdrop-blur-lg flex items-center justify-between z-[5000] select-none text-slate-300 border-b border-white/5">
+    <div className="absolute top-0 left-0 w-full h-8 sm:h-10 bg-slate-900/30 backdrop-blur-2xl flex items-center justify-between z-[5000] select-none text-slate-200 border-b border-white/10 shadow-xl shadow-black/20">
 
       {/* ── LEFT: COSMOS OS Branding ── */}
-      <div className="flex items-center gap-3 pl-4 h-full">
+      <div className="flex items-center gap-3 pl-3 sm:pl-5 h-full">
         {/* Logo mark */}
-        <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/30 flex-shrink-0">
-          <span className="text-white font-black text-sm leading-none">✦</span>
+        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-md flex-shrink-0">
+          <span className="text-white font-black text-[10px] sm:text-xs leading-none">✦</span>
         </div>
         {/* Name */}
-        <div className="flex flex-col leading-none">
-          <span className="text-white font-bold tracking-widest text-sm">COSMOS</span>
-          <span className="text-cyan-400 text-[9px] font-semibold tracking-[0.2em] uppercase hidden sm:inline-block">Operating System</span>
+        <div className="flex items-baseline gap-2 leading-none cursor-default">
+          <span className="text-white font-extrabold tracking-widest text-xs sm:text-sm drop-shadow-md">COSMOS</span>
+          <span className="text-cyan-300/80 text-[9px] font-bold tracking-[0.2em] uppercase hidden md:inline-block">Operating System</span>
         </div>
 
         {/* Divider */}
-        <div className="w-px h-5 bg-white/10 mx-2 hidden sm:block" />
+        <div className="w-px h-3.5 bg-white/20 mx-1.5 sm:mx-3 hidden sm:block" />
 
         {/* Date — hidden on small screens */}
-        <span className="text-slate-500 text-[11px] hidden sm:block">{formatDate(time)}</span>
+        <span className="text-white/70 text-[10px] sm:text-[11px] font-medium hidden sm:block cursor-default tracking-wide">{formatDate(time)}</span>
       </div>
 
       {/* ── RIGHT: System Tray ── */}
-      <div className="flex items-center gap-0.5 h-full pr-3">
+      <div className="flex items-center gap-0.5 sm:gap-1 h-full pr-2 sm:pr-4">
         <button
           onClick={toggleHelp}
           title="Help & Shortcuts"
-          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs"
+          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
         >
           <HelpCircle size={14} />
         </button>
@@ -63,18 +63,18 @@ export const TopBar: React.FC = () => {
         <button
           onClick={toggleNotif}
           title="Notifications"
-          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs relative"
+          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors relative mr-1"
         >
           <Bell size={14} />
           {unreadCount > 0 && (
-            <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+            <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_4px_rgba(239,68,68,0.8)]" />
           )}
         </button>
 
         <button
           onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
           title="Global Search (Ctrl+K)"
-          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs"
+          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors"
         >
           <Search size={14} />
         </button>
@@ -82,22 +82,22 @@ export const TopBar: React.FC = () => {
         <button
           onClick={handleFullscreen}
           title="Toggle Fullscreen"
-          className="hidden sm:flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/8 text-slate-500 hover:text-white transition-colors text-xs"
+          className="hidden sm:flex items-center justify-center w-7 h-7 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors text-xs"
         >
           ⛶
         </button>
 
-        <div className="flex items-center gap-1.5 px-3 h-full hover:bg-white/5 cursor-pointer rounded-sm transition-colors">
-          <Battery size={13} className="text-green-400" />
-          <span className="hidden sm:inline text-xs">100%</span>
+        <div className="flex items-center gap-1.5 px-2 h-full hover:bg-white/10 cursor-pointer rounded transition-colors ml-1">
+          <Battery size={13} className="text-emerald-400 drop-shadow-[0_0_2px_rgba(52,211,153,0.5)]" />
+          <span className="hidden sm:inline text-[10px] font-semibold text-white/90">100%</span>
         </div>
 
-        <div className="px-3 h-full flex items-center hover:bg-white/5 cursor-pointer rounded-sm transition-colors">
-          <Wifi size={13} className="text-blue-400" />
+        <div className="px-2 h-full flex items-center hover:bg-white/10 cursor-pointer rounded transition-colors">
+          <Wifi size={13} className="text-white drop-shadow-[0_0_2px_rgba(255,255,255,0.5)]" />
         </div>
 
-        <div className="px-4 h-full flex items-center gap-2 hover:bg-white/5 cursor-pointer rounded-sm transition-colors">
-          <span className="text-xs font-semibold text-white">{formatTime(time)}</span>
+        <div className="px-3 h-full flex items-center gap-2 hover:bg-white/10 cursor-pointer rounded transition-colors">
+          <span className="text-[11px] font-bold text-white tracking-wide">{formatTime(time)}</span>
         </div>
       </div>
     </div>

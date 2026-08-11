@@ -32,7 +32,7 @@ export const Desktop: React.FC = () => {
     <div
       ref={desktopRef}
       onContextMenu={handleContextMenu}
-      className="relative w-screen h-screen overflow-hidden bg-cover bg-center transition-all duration-700"
+      className="relative w-full h-[100dvh] overflow-hidden bg-cover bg-center transition-all duration-700"
       style={{ backgroundImage: `url(${wallpaper})`, backgroundColor: '#0a0a1a' }}
     >
       <TopBar />
