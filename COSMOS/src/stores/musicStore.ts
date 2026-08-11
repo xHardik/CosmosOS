@@ -6,6 +6,7 @@ export interface Track {
   duration: number;
   url: string;
   isUser?: boolean;
+  color?: string;
 }
 
 // Free royalty-free audio from SoundHelix (no CORS issues)
@@ -15,54 +16,63 @@ export const TRACKS: Track[] = [
     artist: 'Cosmos Radio',
     duration: 372,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    color: '#f43f5e', // rose
   },
   {
     title: 'Midnight Jazz',
     artist: 'Chill Vibes',
     duration: 290,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    color: '#8b5cf6', // violet
   },
   {
     title: 'Synthwave Dreams',
     artist: 'Neon Nights',
     duration: 384,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    color: '#10b981', // emerald
   },
   {
     title: 'Cyberpunk Drive',
     artist: 'Future Core',
     duration: 302,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    color: '#f59e0b', // amber
   },
   {
     title: 'Deep House Flow',
     artist: 'DJ Cosmos',
     duration: 353,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    color: '#06b6d4', // cyan
   },
   {
     title: 'Acoustic Sunrise',
     artist: 'Morning Calm',
     duration: 279,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    color: '#3b82f6', // blue
   },
   {
     title: 'Electric Groove',
     artist: 'Vibe Synth',
     duration: 412,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
+    color: '#ec4899', // pink
   },
   {
     title: 'Ambient Space',
     artist: 'Void Walker',
     duration: 341,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+    color: '#84cc16', // lime
   },
   {
     title: 'Rock Anthem',
     artist: 'The Developers',
     duration: 312,
     url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+    color: '#ef4444', // red
   }
 ];
 

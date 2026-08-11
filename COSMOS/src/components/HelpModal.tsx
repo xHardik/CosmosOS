@@ -77,7 +77,7 @@ export const HelpModal: React.FC = () => {
             
             {/* Footer */}
             <div className="px-6 py-4 bg-slate-800/30 border-t border-white/10 text-center">
-              <p className="text-xs text-slate-500 font-medium">Created with ❤️ by QuestIT</p>
+              <p className="text-xs text-slate-500 font-medium">Created with ❤️ by Hardik</p>
             </div>
           </motion.div>
         </motion.div>

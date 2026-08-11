@@ -19,19 +19,19 @@ const HELP_TEXT = `
 │  skills     Tech stack                      │
 │  neofetch   System info with ASCII art      │
 │                                             │
-│  QuestIT Commands:                          │
-│  quest          Show QuestIT info           │
-│  quest tech     Tech team                   │
-│  quest content  Content team                │
-│  quest design   Design team                 │
-│  quest events   Events team                 │
+│  Hardik Commands:                           │
+│  hardik         Show Creator info           │
+│  hardik tech    Hardik Core System          │
+│  hardik content Hardik Design               │
+│  hardik design  Hardik UI/UX                │
+│  hardik events  Hardik Dev Team             │
 │  ls             List directory              │
 │  date           Current date/time           │
 │  echo [text]    Print text                  │
 └─────────────────────────────────────────────┘`;
 
 const NEOFETCH_ART = `
-        .@@@@@@@@.        cosmos@questit
+        .@@@@@@@@.        cosmos@hardik
        @@@@@@@@@@@@       ─────────────────────
       @@@@  @@  @@@@      OS:         CosmosOS v1.0
       @@@@@@@@@@@@@@      Shell:      CosmosShell 1.0
@@ -45,11 +45,11 @@ const NEOFETCH_ART = `
 
 const QUEST_INFO = `
 ┌──────────────────────────────────────────┐
-│              QuestIT                     │
+│              Hardik                      │
 │    Building the Future, One Quest        │
 │            at a Time.                    │
 ├──────────────────────────────────────────┤
-│  Run 'quest <team>' for team details     │
+│  Run 'hardik <team>' for team details    │
 │  Teams: tech | content | design | events │
 └──────────────────────────────────────────┘`;
 
@@ -92,7 +92,7 @@ const COMMANDS: Record<string, (args: string[]) => Line[]> = {
   about: () => [{
     text: `CosmosOS v1.0 — A fully web-based desktop operating system.
 Built with React 18, TypeScript, Vite 5, Tailwind CSS, Zustand & Framer Motion.
-Developed by QuestIT. Open source and extensible.`,
+Developed by Hardik. Open source and extensible.`,
     type: 'output'
   }],
 
@@ -143,7 +143,7 @@ Arch:     Web (WASM-compatible)`,
 
   neofetch: () => [{ text: NEOFETCH_ART, type: 'ascii' }],
 
-  quest: (args) => {
+  hardik: (args) => {
     const sub = args[0]?.toLowerCase();
     if (sub && sub in TEAMS) {
       return [{ text: TEAMS[sub], type: 'output' }];
@@ -193,12 +193,12 @@ export const Terminal: React.FC = () => {
 
     if (cmd === 'clear') { setLines([]); setInput(''); return; }
 
-    // Handle "quest <team>" as a two-word command
-    const fullCmd = cmd === 'quest' ? 'quest' : cmd;
+    // Handle "hardik <team>" as a two-word command
+    const fullCmd = cmd === 'hardik' ? 'hardik' : cmd;
     const handler = COMMANDS[fullCmd];
 
     if (handler) {
-      const resultLines = handler(fullCmd === 'quest' ? args : args);
+      const resultLines = handler(fullCmd === 'hardik' ? args : args);
       setLines(l => [...l, echoLine, ...resultLines]);
     } else {
       setLines(l => [

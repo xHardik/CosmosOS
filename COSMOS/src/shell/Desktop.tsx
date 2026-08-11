@@ -10,7 +10,7 @@ import { DesktopMusicWidget } from '../components/DesktopMusicWidget';
 import { WeatherWidget } from '../components/widgets/WeatherWidget';
 import { ClockWidget } from '../components/widgets/ClockWidget';
 import { NotesWidget } from '../components/widgets/NotesWidget';
-import { useMusicStore } from '../stores/musicStore';
+import { useMusicStore, TRACKS } from '../stores/musicStore';
 
 export const Desktop: React.FC = () => {
   const wallpaper = useSettingsStore(state => state.wallpaper);
@@ -19,8 +19,13 @@ export const Desktop: React.FC = () => {
   const openMenu = useContextMenuStore(state => state.openMenu);
   const openApp = useWindowStore(state => state.openApp);
   const playing = useMusicStore(state => state.playing);
+  const trackIndex = useMusicStore(state => state.trackIndex);
+  const userTracks = useMusicStore(state => state.userTracks);
   const showWidgets = useSettingsStore(state => state.showWidgets);
   const reducedMotion = useSettingsStore(state => state.reducedMotion);
+
+  const currentTrack = [...TRACKS, ...userTracks][trackIndex];
+  const ambientColor = playing ? (currentTrack?.color || accentColor) : accentColor;
 
   const handleContextMenu = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -44,7 +49,7 @@ export const Desktop: React.FC = () => {
       <div 
         className={`absolute inset-0 pointer-events-none transition-opacity duration-1000 mix-blend-color-dodge ${playing ? `opacity-40 ${reducedMotion ? '' : 'animate-pulse'}` : 'opacity-0'}`}
         style={{
-          background: `radial-gradient(circle at 30% 50%, ${accentColor} 0%, transparent 60%)`,
+          background: `radial-gradient(circle at 30% 50%, ${ambientColor} 0%, transparent 60%)`,
         }}
       />
 
@@ -55,12 +60,14 @@ export const Desktop: React.FC = () => {
         <div className="absolute inset-0 z-[10] pointer-events-none">
           
           {/* MOBILE WIDGETS (All 5 on Right) */}
-          <div className="absolute right-4 top-10 bottom-12 pointer-events-none flex md:hidden flex-col gap-4 items-end w-[300px] scale-[0.6] origin-top-right z-[5]">
-            <div className="pointer-events-auto"><DesktopMusicWidget dragConstraints={desktopRef} /></div>
-            <div className="pointer-events-auto"><ClockWidget dragConstraints={desktopRef} /></div>
-            <div className="pointer-events-auto"><CalendarWidget dragConstraints={desktopRef} /></div>
-            <div className="pointer-events-auto"><WeatherWidget dragConstraints={desktopRef} /></div>
-            <div className="pointer-events-auto"><NotesWidget dragConstraints={desktopRef} /></div>
+          <div className="absolute inset-0 pointer-events-none md:hidden overflow-visible z-[5]">
+            <div className="absolute right-2 top-8 flex flex-col gap-4 items-end pointer-events-none">
+              <div className="pointer-events-auto"><DesktopMusicWidget dragConstraints={desktopRef} /></div>
+              <div className="pointer-events-auto"><ClockWidget dragConstraints={desktopRef} /></div>
+              <div className="pointer-events-auto"><CalendarWidget dragConstraints={desktopRef} /></div>
+              <div className="pointer-events-auto"><WeatherWidget dragConstraints={desktopRef} /></div>
+              <div className="pointer-events-auto"><NotesWidget dragConstraints={desktopRef} /></div>
+            </div>
           </div>
 
           {/* DESKTOP LEFT WIDGETS */}

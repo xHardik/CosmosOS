@@ -10,8 +10,11 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
   const nextTrack   = useMusicStore(s => s.nextTrack);
   const prevTrack   = useMusicStore(s => s.prevTrack);
   const seekTo      = useMusicStore(s => s.seekTo);
+  const userTracks  = useMusicStore(s => s.userTracks);
 
-  const track = TRACKS[trackIndex];
+  const allTracks = [...TRACKS, ...userTracks];
+  const track = allTracks[trackIndex] ?? TRACKS[0];
+  const trackColor = track.color || '#6366f1';
 
   return (
     <motion.div
@@ -24,14 +27,14 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
       {/* ── Big CD Section ── */}
       <div className="relative w-full flex items-center justify-center py-6 bg-gradient-to-b from-indigo-950/60 to-transparent">
         {/* Glow under disc */}
-        <div className={`absolute w-28 h-28 rounded-full blur-2xl transition-opacity duration-500 ${playing ? 'opacity-60' : 'opacity-20'} bg-indigo-500`} />
+        <div className={`absolute w-28 h-28 rounded-full blur-2xl transition-opacity duration-500 ${playing ? 'opacity-60' : 'opacity-20'}`} style={{ backgroundColor: trackColor }} />
 
         {/* The vinyl disc */}
         <div
           className={`w-32 h-32 rounded-full relative flex items-center justify-center shadow-2xl ${playing ? 'animate-spin' : ''}`}
           style={{
             animationDuration: '5s',
-            background: 'conic-gradient(from 0deg, #0f0c29 0%, #302b63 20%, #6366f1 40%, #302b63 60%, #24243e 80%, #0f0c29 100%)',
+            background: `conic-gradient(from 0deg, #0f0c29 0%, #302b63 20%, ${trackColor} 40%, #302b63 60%, #24243e 80%, #0f0c29 100%)`,
           }}
         >
           {/* Groove rings */}
@@ -42,7 +45,7 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none" />
           {/* Center label */}
           <div className="w-10 h-10 rounded-full bg-slate-950 border-2 border-white/10 z-10 flex items-center justify-center">
-            <div className="w-2.5 h-2.5 rounded-full bg-indigo-400/60" />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: trackColor }} />
           </div>
         </div>
       </div>
@@ -61,7 +64,8 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
           max={track.duration}
           value={progress}
           onChange={e => seekTo(Number(e.target.value))}
-          className="w-full h-1 appearance-none rounded-full cursor-pointer bg-white/15 accent-indigo-400"
+          className="w-full h-1 appearance-none rounded-full cursor-pointer bg-white/15"
+          style={{ accentColor: trackColor }}
         />
         <div className="flex justify-between text-[10px] text-white/30 mt-1">
           <span>{fmtTime(progress)}</span>
@@ -85,11 +89,13 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
         {/* ── UNIQUE Play/Pause button ── */}
         <button
           onClick={togglePlay}
-          className={`relative w-14 h-14 rounded-2xl flex items-center justify-center transition-all active:scale-90 hover:scale-105 shadow-xl overflow-hidden ${
-            playing
-              ? 'bg-gradient-to-br from-rose-500 to-orange-400 shadow-rose-500/40'
-              : 'bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-indigo-500/40'
-          }`}
+          className={`relative w-14 h-14 rounded-2xl flex items-center justify-center transition-all active:scale-90 hover:scale-105 shadow-xl overflow-hidden`}
+          style={{
+            background: playing 
+              ? `linear-gradient(135deg, ${trackColor}, #333)`
+              : `linear-gradient(135deg, #444, #222)`,
+            boxShadow: playing ? `0 10px 25px -5px ${trackColor}60` : 'none'
+          }}
         >
           {/* Animated ring when playing */}
           {playing && (

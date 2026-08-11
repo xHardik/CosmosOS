@@ -85,8 +85,9 @@ export const MusicApp: React.FC = () => {
               return (
                 <div
                   key={i}
-                  className="flex-1 bg-cyan-400 rounded-t-sm origin-bottom transition-all duration-300"
+                  className="flex-1 rounded-t-sm origin-bottom transition-all duration-300"
                   style={{
+                    backgroundColor: track.color || '#22d3ee',
                     height: '100%',
                     transform: playing ? 'scaleY(0.8)' : 'scaleY(0.1)',
                     animation: (playing && !reducedMotion) ? `pulse-bar ${randomDuration}s ease-in-out infinite alternate ${randomDelay}s` : 'none',
@@ -105,7 +106,8 @@ export const MusicApp: React.FC = () => {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" strokeWidth="2" fill="none"/></svg>
             </button>
             <button onClick={togglePlay}
-              className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all relative overflow-hidden ${playing ? 'bg-gradient-to-br from-cyan-400 to-blue-500 shadow-cyan-500/40' : 'bg-slate-800 shadow-black/40'}`}
+              className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all relative overflow-hidden ${playing ? 'shadow-cyan-500/40' : 'bg-slate-800 shadow-black/40'}`}
+              style={playing ? { background: `linear-gradient(to bottom right, ${track.color || '#22d3ee'}, #1e3a8a)` } : undefined}
             >
               {(playing && !reducedMotion) && <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" style={{ animationDuration: '2s' }} />}
               {playing
@@ -128,7 +130,8 @@ export const MusicApp: React.FC = () => {
               onPointerDown={() => setIsDragging(true)}
               onPointerUp={() => { setIsDragging(false); seekTo(localProgress); }}
               onChange={e => setLocalProgress(Number(e.target.value))}
-              className="w-full h-1.5 appearance-none rounded-full cursor-pointer bg-white/20 accent-cyan-400 hover:h-2 transition-all"
+              className="w-full h-1.5 appearance-none rounded-full cursor-pointer bg-white/20 hover:h-2 transition-all"
+              style={{ accentColor: track.color || '#22d3ee' }}
             />
             <div className="flex justify-between text-[10px] font-medium text-white/50 mt-1.5">
               <span>{fmtTime(isDragging ? localProgress : progress)}</span>
