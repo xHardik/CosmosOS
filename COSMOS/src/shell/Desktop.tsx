@@ -61,7 +61,7 @@ export const Desktop: React.FC = () => {
           
           {/* MOBILE WIDGETS (All 5 on Right) */}
           <div className="absolute inset-0 pointer-events-none md:hidden overflow-visible z-[5]">
-            <div className="absolute right-2 top-8 flex flex-col gap-4 items-end pointer-events-none">
+            <div className="absolute right-2 top-8 flex flex-col gap-4 items-end pointer-events-none max-md:scale-[0.75] max-md:origin-top-right">
               <div className="pointer-events-auto"><DesktopMusicWidget dragConstraints={desktopRef} /></div>
               <div className="pointer-events-auto"><ClockWidget dragConstraints={desktopRef} /></div>
               <div className="pointer-events-auto"><CalendarWidget dragConstraints={desktopRef} /></div>

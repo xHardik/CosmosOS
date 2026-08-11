@@ -74,7 +74,7 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
     >
       {/* ── Title Bar ── */}
       <div
-        className="h-10 flex items-center justify-between px-4 select-none border-b border-white/10 bg-white/5 flex-shrink-0"
+        className="h-10 flex items-center justify-between px-4 select-none border-b border-white/10 bg-white/5 flex-shrink-0 touch-none"
         style={{ cursor: isMaximized ? 'default' : 'grab' }}
         onPointerDownCapture={() => bringToFront(id)}
       >
@@ -82,17 +82,20 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
         <div className="flex items-center gap-1.5">
           {/* macOS-style traffic lights */}
           <button
-            onClick={e => { e.stopPropagation(); minimizeWindow(id); }}
+            onPointerUp={e => { e.stopPropagation(); minimizeWindow(id); }}
+            onPointerDown={e => e.stopPropagation()}
             className="w-3 h-3 rounded-full bg-yellow-400 hover:bg-yellow-300 transition-colors"
             title="Minimize"
           />
           <button
-            onClick={e => { e.stopPropagation(); maximizeWindow(id); }}
+            onPointerUp={e => { e.stopPropagation(); maximizeWindow(id); }}
+            onPointerDown={e => e.stopPropagation()}
             className="w-3 h-3 rounded-full bg-green-400 hover:bg-green-300 transition-colors"
             title="Maximize"
           />
           <button
-            onClick={e => { e.stopPropagation(); closeWindow(id); }}
+            onPointerUp={e => { e.stopPropagation(); closeWindow(id); }}
+            onPointerDown={e => e.stopPropagation()}
             className="w-3 h-3 rounded-full bg-red-500 hover:bg-red-400 transition-colors"
             title="Close"
           />
@@ -275,7 +278,7 @@ const SettingsPanel: React.FC = () => {
                 ['Build', '2026.08'],
                 ['Engine', 'React 18 + Vite 5'],
                 ['Styling', 'Tailwind CSS v3'],
-                ['Created by', 'Hardik'],
+                ['Created with ❤️ by', 'Hardik'],
               ].map(([k, v]) => (
                 <div key={k} className={`flex justify-between py-2 border-b ${isLight ? 'border-black/5' : 'border-white/10'}`}>
                   <span className="text-slate-400">{k}</span>
@@ -339,7 +342,7 @@ const SettingsPanel: React.FC = () => {
             <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl mb-4 shadow-xl shadow-blue-500/30">✦</div>
             <h2 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>CosmosOS</h2>
             <p className="text-slate-400 mt-1">Version 1.0 · Build 2026.08</p>
-            <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS by Hardik.</p>
+            <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS.<br/><br/>Created with ❤️ by Hardik.</p>
           </div>
         )}
       </div>
