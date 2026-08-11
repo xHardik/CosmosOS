@@ -124,7 +124,7 @@ export const DesktopMusicWidget: React.FC<{ dragConstraints?: React.RefObject<HT
       </div>
 
       {/* Track list */}
-      <div className="w-full border-t border-white/10 flex flex-col max-h-36 overflow-y-auto">
+      <div className="w-full border-t border-white/10 flex flex-col max-h-[105px] overflow-y-auto">
         {TRACKS.map((t, i) => (
           <button
             key={i}

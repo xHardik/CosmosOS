@@ -36,8 +36,8 @@ export const Dock: React.FC = () => {
   };
 
   return (
-    <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-[5000] w-[95%] max-w-max">
-      <GlassPanel className="h-14 sm:h-16 px-2 sm:px-3 flex items-center justify-center gap-2 sm:gap-3 rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-slate-900/60 overflow-x-auto no-scrollbar">
+    <div className="absolute z-[5000] bottom-2 left-1/2 -translate-x-1/2 md:bottom-4 md:left-1/2 md:-translate-x-1/2 flex md:flex-row max-md:left-2 max-md:top-1/2 max-md:-translate-y-1/2 max-md:-translate-x-0 max-md:bottom-auto w-max">
+      <GlassPanel className="md:h-16 md:px-3 md:py-0 h-auto py-3 px-2 flex md:flex-row flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] bg-slate-900/60 overflow-y-auto no-scrollbar max-h-[80vh]">
         {apps.map(app => {
           const isOpen = windows.some(w => w.app === app.id);
           

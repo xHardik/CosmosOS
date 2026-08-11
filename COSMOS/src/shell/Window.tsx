@@ -36,7 +36,11 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
   if (windowState.state === 'minimized') return null;
 
   const app = apps.find(a => a.id === windowState.app);
-  const isMaximized = windowState.state === 'maximized' || isMobile;
+  const isMaximized = windowState.state === 'maximized';
+
+  // On mobile, keep it floating but constrain size to screen bounds
+  const actualWidth = isMaximized ? '100%' : (isMobile ? Math.min(windowState.size.width, window.innerWidth - 70) : windowState.size.width);
+  const actualHeight = isMaximized ? 'calc(100dvh - 44px)' : (isMobile ? Math.min(windowState.size.height, window.innerHeight - 100) : windowState.size.height);
 
   return (
     <GlassPanel
@@ -57,8 +61,8 @@ export const Window: React.FC<WindowProps> = ({ id }) => {
         scale: 1,
         x: isMaximized ? 0 : windowState.position.x,
         y: isMaximized ? 44 : windowState.position.y,
-        width:  isMaximized ? '100dvw' : windowState.size.width,
-        height: isMaximized ? 'calc(100dvh - 44px)' : windowState.size.height,
+        width: actualWidth,
+        height: actualHeight,
       }}
       transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
       onMouseDown={(e: React.MouseEvent) => { e.stopPropagation(); bringToFront(id); }}
