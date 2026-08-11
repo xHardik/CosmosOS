@@ -39,8 +39,8 @@ export const TopBar: React.FC = () => {
       {/* ── LEFT: COSMOS OS Branding ── */}
       <div className="flex items-center gap-3 pl-3 sm:pl-5 h-full">
         {/* Logo mark */}
-        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-md flex-shrink-0">
-          <span className="text-white font-black text-[10px] sm:text-xs leading-none">✦</span>
+        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md overflow-hidden shadow-md flex-shrink-0 bg-slate-900">
+          <img src="/logo.png" alt="CosmosOS" className="w-full h-full object-cover" />
         </div>
         {/* Name */}
         <div className="flex items-baseline gap-2 leading-none cursor-default">

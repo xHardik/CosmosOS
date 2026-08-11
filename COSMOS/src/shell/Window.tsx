@@ -339,7 +339,9 @@ const SettingsPanel: React.FC = () => {
 
         {activeTab === 'about' && (
           <div className="flex flex-col items-center text-center pt-8">
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-3xl mb-4 shadow-xl shadow-blue-500/30">✦</div>
+            <div className="w-20 h-20 rounded-3xl overflow-hidden mb-4 shadow-xl shadow-blue-500/30 bg-slate-900">
+              <img src="/logo.png" alt="CosmosOS" className="w-full h-full object-cover" />
+            </div>
             <h2 className={`text-2xl font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>CosmosOS</h2>
             <p className="text-slate-400 mt-1">Version 1.0 · Build 2026.08</p>
             <p className="text-slate-500 mt-6 text-sm max-w-xs leading-relaxed">A modern, web-based desktop OS built with React, TypeScript, and Tailwind CSS.<br/><br/>Created with ❤️ by Hardik.</p>
